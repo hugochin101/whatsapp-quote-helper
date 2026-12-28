@@ -11,7 +11,7 @@ export default async function handler(req, res) {
   try {
     const result = await extractWithAI(chat, { apiKey, model: process.env.GEMINI_MODEL || undefined });
     res.status(200).json(result);
-  } catch {
-    res.status(502).json({ error: 'AI request failed' });
+  } catch (e) {
+    res.status(502).json({ error: e.message });
   }
 }
