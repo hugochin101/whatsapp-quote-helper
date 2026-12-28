@@ -4,7 +4,7 @@ Many Hong Kong trading companies still take orders on WhatsApp, and staff copy e
 
 ## How it works
 
-1. **Read the chat.** An AI reader (Gemini) pulls out the customer, the delivery date and each product with its quantity. If no AI key is set, built in rules do the same job, so the demo always works.
+1. **Read the chat.** An AI reader (Gemini, falling back to a lighter model when the main one is busy) pulls out the customer, the delivery date and each product with its quantity. If no AI key is set, built in rules do the same job, so the demo always works.
 2. **Check it with code.** The AI never sets a price. Code matches each product to the price list, works out the total, applies the bulk discount and checks stock. It flags anything a person should look at:
    - products not in the price list, or not actually mentioned in the chat
    - missing quantities or dates
@@ -19,9 +19,9 @@ Many Hong Kong trading companies still take orders on WhatsApp, and staff copy e
 | Reader | Labelled set (20) | Unseen set (8) |
 |---|---|---|
 | Built in rules | 100% | 75% |
-| Gemini | run `npm run eval:ai` | run `npm run eval:holdout:ai` |
+| Gemini (AI reader) | 95% | 100% |
 
-The rules miss a cancelled item and quantities written as words ("two toner cartridges"). That is where the AI reader earns its place, and why the code checks stay in front of it either way.
+The rules miss a cancelled item and quantities written as words ("two toner cartridges"). The AI reader gets both right. Its one miss on the labelled set is a customer name: it returned 陳生 without the company name in brackets. The code checks stay in front of it either way.
 
 ## Run it
 
@@ -43,7 +43,7 @@ Import the repo into Vercel and add `GEMINI_API_KEY` (and optionally `GEMINI_MOD
 |---|---|
 | `lib/parse.js` | Reads WhatsApp lines, Chinese numbers and dates such as 下星期三, 聽日, 15號, 5/1, 12 Jan |
 | `lib/rules.js` | Rule based reader |
-| `lib/ai.js` | Gemini reader with a fixed JSON schema, validation and one retry |
+| `lib/ai.js` | Gemini reader with a fixed JSON schema, validation and a backup model |
 | `lib/checks.js` | Prices, discounts, stock and date checks, and the Cantonese reply |
 | `lib/evaluate.js` | Scores a reader against the labelled answers |
 | `api/extract.js` | Server endpoint that keeps the API key private |
