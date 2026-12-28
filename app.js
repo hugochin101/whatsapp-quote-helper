@@ -8,6 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const money = n => '$' + n.toLocaleString('en-HK', { maximumFractionDigits: 2 });
 
 let extraction = null;
+let aiError = null;
 let sets = { cases: [], holdout: [] };
 
 async function loadSets() {
@@ -26,9 +27,13 @@ async function aiExtract(chat) {
       body: JSON.stringify({ chat }),
       signal: ctrl.signal,
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      aiError = res.status === 503 ? 'off' : 'busy';
+      return null;
+    }
     return await res.json();
   } catch {
+    aiError = 'busy';
     return null;
   } finally {
     clearTimeout(timer);
@@ -50,7 +55,7 @@ async function run() {
   mode.className = ai ? 'mode' : 'mode off';
   mode.textContent = ai
     ? 'Read by the AI reader, then checked against the price list.'
-    : 'AI reader not connected here, so the built in rules read this chat. Everything is still checked against the price list.';
+    : `AI reader ${aiError === 'off' ? 'not connected here' : 'busy right now'}, so the built in rules read this chat. Everything is still checked against the price list.`;
   renderFields();
   renderQuote();
 }
@@ -122,9 +127,15 @@ async function evaluate(useAI) {
     const results = [];
     for (const c of list) {
       note.textContent = `Reading chat ${c.id}…`;
-      const got = useAI ? await aiExtract(c.chat) : extractRules(c.chat);
+      let got = useAI ? null : extractRules(c.chat);
+      for (let attempt = 0; useAI && !got && attempt < 3; attempt++) {
+        if (attempt) await new Promise(r => setTimeout(r, 5000));
+        got = await aiExtract(c.chat);
+      }
       if (!got) {
-        note.textContent = 'The AI reader is not connected on this copy. Add a Gemini key to run it.';
+        note.textContent = aiError === 'off'
+          ? 'The AI reader is not connected on this copy.'
+          : 'The AI reader is busy right now. Please try again in a minute.';
         return;
       }
       const r = scoreCase(c.expect, got);
