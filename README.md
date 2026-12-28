@@ -21,7 +21,7 @@ Many Hong Kong trading companies still take orders on WhatsApp, and staff copy e
 | Built in rules | 100% | 75% |
 | Gemini (AI reader) | 95% | 100% |
 
-The rules miss a cancelled item and quantities written as words ("two toner cartridges"). The AI reader gets both right. Its one miss on the labelled set is a customer name: it returned 陳生 without the company name in brackets. The code checks stay in front of it either way.
+The rules miss a cancelled item and quantities written as words ("two toner cartridges"). The AI reader gets both right. Its only misses are customer names where it leaves out the company in brackets, for example 劉生 instead of 劉生 (新興五金). The code checks stay in front of it either way.
 
 ## Run it
 
