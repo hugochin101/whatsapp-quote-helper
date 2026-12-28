@@ -25,6 +25,15 @@
 
 <main class="wrap">
   <section id="view-quote" class="view">
+    <section class="intro">
+      <p class="lead">Hong Kong trading firms take orders on WhatsApp, and staff copy each one into a quote by hand. This tool does the reading and checking in seconds, and a person still makes the final call.</p>
+      <ol class="steps">
+        <li><b>AI reads the chat</b>Customer, products, quantities and delivery date, in Cantonese or English.</li>
+        <li><b>Code checks it</b>Prices, discounts and stock come from the price list. Risky orders are flagged.</li>
+        <li><b>A person approves</b>Nothing is sent until someone approves. The Cantonese reply is ready to paste.</li>
+      </ol>
+      <p class="hint">Try it: pick a sample chat below, or paste your own.</p>
+    </section>
     <div class="grid">
       <div class="panel">
         <div class="row between">
@@ -81,7 +90,7 @@
 
   <section id="view-accuracy" class="view" hidden>
     <h2>How often does it read the chat correctly?</h2>
-    <p class="lead">Each chat has a hand checked answer: who the customer is, the delivery date, and every product with its quantity. A chat only counts as correct if all three match. The unseen set was written after the rules were finished, so it shows how the rules cope with new wording.</p>
+    <p class="lead">Each chat has a hand checked answer: who the customer is, the delivery date, and every product with its quantity. A chat only counts as correct if all three match. The unseen set was written after the rules were finished, so it shows how each reader copes with new wording. The AI test takes about two minutes, because the free AI plan allows 15 reads a minute.</p>
     <div class="row">
       <button id="eval-rules" class="primary">Test the built in rules</button>
       <button id="eval-ai" class="ghost">Test the AI reader</button>
