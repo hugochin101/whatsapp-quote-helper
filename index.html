@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp Quote Helper</title>
+<meta name="description" content="Turns WhatsApp order chats in Cantonese and English into checked price quotes, with a person approving every quote before it is sent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+HK:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div>
+      <h1>WhatsApp Quote Helper</h1>
+      <p>Paste an order chat. Get a checked quote in seconds. A person approves it before it goes out.</p>
+    </div>
+    <nav>
+      <button class="tab on" data-view="quote">Quote</button>
+      <button class="tab" data-view="accuracy">Accuracy</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-quote" class="view">
+    <div class="grid">
+      <div class="panel">
+        <div class="row between">
+          <h2>1. Customer chat</h2>
+          <select id="sample" aria-label="Load a sample chat"><option value="">Load a sample chat</option></select>
+        </div>
+        <textarea id="chat" rows="10" spellcheck="false" placeholder="[28/12/2026, 09:12] 陳生 (永發貿易): 老闆，50箱A4紙幾錢？下星期三交貨得唔得"></textarea>
+        <p class="hint">Paste messages as exported from WhatsApp. Sample chats and the price list are made up for this demo.</p>
+        <button id="run" class="primary">Read chat and build quote</button>
+        <p id="mode" class="mode" hidden></p>
+
+        <div id="fields" hidden>
+          <h2>2. What the customer asked for</h2>
+          <p class="hint">Fix anything here and the quote updates.</p>
+          <div class="two">
+            <label>Customer<input id="customer"></label>
+            <label>Delivery date<input id="date" type="date"></label>
+          </div>
+          <table class="items">
+            <thead><tr><th>Product</th><th>Qty</th><th></th></tr></thead>
+            <tbody id="items"></tbody>
+          </table>
+          <button id="add" class="ghost">+ Add product</button>
+        </div>
+      </div>
+
+      <div class="panel quote" id="quote" hidden>
+        <div class="row between">
+          <h2>3. Quote</h2>
+          <span id="status" class="pill"></span>
+        </div>
+        <ul id="flags" class="flags"></ul>
+        <table class="lines">
+          <thead><tr><th>Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead>
+          <tbody id="lines"></tbody>
+          <tfoot><tr><td colspan="3">Total</td><td id="total"></td></tr></tfoot>
+        </table>
+        <p class="hint">Prices, stock and discounts come from the price list, never from the AI.</p>
+        <label class="reply">Reply to send<textarea id="reply" rows="8"></textarea></label>
+        <label class="check" id="confirm-wrap" hidden><input type="checkbox" id="confirm"> I have checked the flagged items</label>
+        <div class="row">
+          <button id="approve" class="primary">Approve and copy reply</button>
+          <span id="done" class="done" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+
+    <details class="prices">
+      <summary>Price list used by the checks</summary>
+      <table><thead><tr><th>Product</th><th>Unit</th><th>Price</th><th>In stock</th></tr></thead><tbody id="catalogue"></tbody></table>
+      <p class="hint">Orders of 100 or more of one product get 5% off that line.</p>
+    </details>
+  </section>
+
+  <section id="view-accuracy" class="view" hidden>
+    <h2>How often does it read the chat correctly?</h2>
+    <p class="lead">Each chat has a hand checked answer: who the customer is, the delivery date, and every product with its quantity. A chat only counts as correct if all three match. The unseen set was written after the rules were finished, so it shows how the rules cope with new wording.</p>
+    <div class="row">
+      <button id="eval-rules" class="primary">Test the built in rules</button>
+      <button id="eval-ai" class="ghost">Test the AI reader</button>
+      <span id="eval-note" class="hint"></span>
+    </div>
+    <div id="scores" class="scores"></div>
+    <div class="scroll"><table class="results stack"><thead><tr><th>Chat</th><th>Set</th><th>Customer</th><th>Date</th><th>Products</th></tr></thead><tbody id="results"></tbody></table></div>
+  </section>
+</main>
+
+<footer class="wrap"><p>Built by Yun Ming (Hugo) Chin · <a href="https://github.com/hugochin101">github.com/hugochin101</a></p></footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
