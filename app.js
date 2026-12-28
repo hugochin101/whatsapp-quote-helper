@@ -129,9 +129,10 @@ async function evaluate(useAI) {
       note.textContent = `Reading chat ${c.id}…`;
       let got = useAI ? null : extractRules(c.chat);
       for (let attempt = 0; useAI && !got && attempt < 3; attempt++) {
-        if (attempt) await new Promise(r => setTimeout(r, 5000));
+        if (attempt) await new Promise(r => setTimeout(r, 20000));
         got = await aiExtract(c.chat);
       }
+      if (useAI) await new Promise(r => setTimeout(r, 4000));
       if (!got) {
         note.textContent = aiError === 'off'
           ? 'The AI reader is not connected on this copy.'
